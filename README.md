@@ -76,7 +76,7 @@ sequenceDiagram
 - ✅ **notificacao**: envio de e-mail HTML por endpoint.
 - 🚧 **BFF (este repositório)**: projeto Spring Boot 4 / Java 21 com OpenFeign já configurado como dependência; **as rotas de agregação ainda não foram implementadas**. Hoje o cliente fala direto com `usuario` e `agendador-tarefas`.
 - 🚧 Disparo automático do lembrete: `agendador-tarefas` ainda não chama `notificacao` sozinho (falta um job `@Scheduled`).
-- 🚧 Segredos (chave JWT, SMTP, banco) ainda em arquivos de configuração de desenvolvimento; o próximo passo é movê-los para variáveis de ambiente.
+- ✅ Segredos (chave JWT, SMTP, senha do banco) fora do código, via variáveis de ambiente (`JWT_SECRET`, `DB_PASSWORD`, `MAIL_PASSWORD`…).
 - 🚧 Testes automatizados de regra de negócio e `docker-compose` para subir tudo junto.
 
 ## Como rodar o ecossistema localmente
@@ -87,6 +87,9 @@ Pré-requisitos: **JDK 21**, **PostgreSQL**, **MongoDB** (ex.: via Docker) e uma
 # bancos
 docker run -d --name pg-usuario -p 5432:5432 -e POSTGRES_PASSWORD=postgres -e POSTGRES_DB=db_usuario postgres:16
 docker run -d --name mongo-tarefas -p 27017:27017 mongo:7
+
+export JWT_SECRET="uma-chave-com-no-minimo-32-caracteres-aqui"   # a MESMA para usuario e agendador
+export DB_PASSWORD=postgres
 
 # 1) serviço de usuário  -> :8080
 git clone https://github.com/moronioliveira/usuario.git && cd usuario && ./gradlew bootRun
